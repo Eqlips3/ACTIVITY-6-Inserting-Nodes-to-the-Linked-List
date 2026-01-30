@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+
+namespace FriendsLinkedList
+{
+    class Program
+    {
+        // STUDENT: Kevin Christian Estrada
+        // PROBLEM: Names of your friends (ask for the first name only)
+
+        static void Main(string[] args)
+        {
+            // Initialize an empty linked list for friends
+            LinkedList<string> MyFriends = new LinkedList<string>();
+
+            int friendCount = 0;
+
+            // Get number of friends between 5 and 10
+            Console.WriteLine("FRIENDS LINKED LIST PROGRAM");
+            Console.WriteLine("============================");
+
+            while (true)
+            {
+                Console.Write("\nHow many friends will you add? (5-10): ");
+
+                if (int.TryParse(Console.ReadLine(), out friendCount))
+                {
+                    if (friendCount >= 5 && friendCount <= 10)
+                        break;
+                }
+
+                Console.WriteLine("Invalid! Please enter a number from 5 to 10.");
+            }
+
+            // Add each friend to the linked list
+            Console.WriteLine($"\nPlease enter {friendCount} friends' first names:");
+            Console.WriteLine("------------------------------------");
+
+            for (int i = 0; i < friendCount; i++)
+            {
+                Console.Write($"Friend #{i + 1}: ");
+                string friendName = Console.ReadLine();
+
+                // Add friend name to the end of linked list
+                MyFriends.AddLast(friendName);
+            }
+
+            // Display all friends from the linked list
+            Console.WriteLine("\nMY FRIENDS LIST");
+            Console.WriteLine("===============");
+
+            int displayNumber = 1;
+            foreach (string friend in MyFriends)
+            {
+                Console.WriteLine($"{displayNumber}. {friend}");
+                displayNumber++;
+            }
+
+            Console.WriteLine("===============");
+            Console.WriteLine($"Total friends: {MyFriends.Count}");
+
+            Console.Write("\nPress any key to exit...");
+            Console.ReadKey();
+        }
+    }
+}
